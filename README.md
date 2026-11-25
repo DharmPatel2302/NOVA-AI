@@ -1,161 +1,284 @@
-# Nova AI — Multi-Agent AI Chatbot Platform
+# NOVA AI — Production-Grade Multi-Agent AI Platform
 
-> An enterprise-grade, microservices-powered AI workspace featuring dynamic multi-agent orchestration, live code execution, real-time web intelligence, multimodal vision analysis, and vector-backed document RAG.
+<div align="center">
 
-Nova AI is a full-stack, distributed conversational intelligence platform engineered with the MERN stack and LangGraph. Designed to handle diverse generative AI workloads, Nova AI intelligently classifies and routes user queries across 8 specialized agents — spanning live web research, interactive coding, document synthesis, multi-modal image analysis, and vector-embedded PDF search. Built with microservice isolation, credit-based usage governance, and stateful session caching, Nova AI bridges high-performance AI orchestration with a responsive, developer-centric user experience.
+![NOVA AI](https://img.shields.io/badge/NOVA%20AI-Multi--Agent%20Platform-7c3aed?style=for-the-badge)
+![Node.js](https://img.shields.io/badge/Node.js-20.x-339933?style=flat-square&logo=node.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)
+![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-FF6B6B?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=flat-square&logo=docker)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestrated-326CE5?style=flat-square&logo=kubernetes)
+![AWS](https://img.shields.io/badge/AWS-Deployed-FF9900?style=flat-square&logo=amazonaws)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
----
+**An enterprise-grade, microservices-powered AI workspace featuring dynamic multi-agent orchestration, live code execution, real-time web intelligence, multimodal vision analysis, and vector-backed document RAG.**
 
-> [!NOTE]
-> **Active Infrastructure & Storage Migration Notice**  
-> This project is under active migration — infrastructure was recently moved off AWS (ECS, ECR, ElastiCache, S3, NAT Gateway, load balancers were fully torn down and the account closed) and is being redeployed on alternative platforms. The object storage layer is actively transitioning from AWS S3 to an alternative provider (Cloudflare R2 or Cloudinary — final platform decision in progress). While all core agent logic and conversational features are fully built and operational locally, features that depend on persistent file storage (historical generated images, PDFs, and slide decks referencing the decommissioned S3 bucket) may be temporarily degraded during this transition.
-
----
-
-## ✨ Features
-
-### 🔐 Authentication & Session Management
-
-- **Firebase Google Sign-In**: Streamlined authentication flow with Google OAuth via Firebase Authentication.
-- **Redis-Backed 7-Day Sessions**: High-speed, stateful session verification at the API Gateway level with automatic expiration.
-- **Secure Microservice Propagation**: Gateway enforces authentication and injects verified user identity and internal service secrets (`x-internal-secret`) into downstream service calls, preventing direct unauthorized access.
-
-### 🤖 Multi-Agent AI System (8 Specialized Agents)
-
-Orchestrated via a centralized LangGraph state machine with intelligent intent classification:
-
-#### Visible User-Selectable Agents:
-
-- **Chat Agent**: Conversational general assistant powered by Groq and Google Gemini with Redis-cached short-term memory and MongoDB conversation persistence.
-- **Search Agent**: Real-time web intelligence powered by the Tavily Search API, delivering synthesized answers complete with inline source citations and related imagery.
-- **Coding Agent**: Generates production-ready HTML, CSS, and JavaScript solutions powered by Groq and OpenRouter (DeepSeek), rendered immediately in a live-preview Monaco Editor sandbox.
-- **PDF Generation Agent**: Synthesizes structured, styled PDF documents and reports on demand using PDFKit.
-- **Presentation (PPT) Agent**: Automatically designs and generates downloadable PowerPoint presentations (`.pptx`) using `pptxgenjs`.
-- **Image Generation Agent**: High-resolution image synthesis using Pollinations.ai with automated prompt enhancement.
-
-#### Hidden Auto-Routed Agents:
-
-- **Image Analyzer Agent**: Triggered automatically when an image is uploaded; performs multi-modal scene analysis, text extraction (OCR), and visual comprehension via Google Gemini Vision.
-- **PDF RAG Agent**: Triggered automatically upon document attachment; chunks text, generates vector embeddings, and performs similarity searches against Qdrant Vector DB to answer queries grounded strictly in document context.
-
-### 💳 Credit & Billing Governance
-
-- **Razorpay Payment Integration**: Integrated checkout for purchasing credit packs with webhook/signature verification.
-- **Atomic Credit Deduction**: Balances are validated and atomically decremented per query before executing compute-heavy agent workflows.
-- **Transaction History**: Audit logs for purchases and credit usage tracked in MongoDB.
-
-### 📁 Document Handling & Vector RAG
-
-- **Vector Embedding Pipeline**: Chunks uploaded documents and indexes embeddings in Qdrant for semantic search and retrieval-augmented generation.
-- **Storage Layer (In Migration)**: Architecture designed for presigned URL asset delivery and isolated file processing (migrating from AWS S3 to Cloudflare R2 or Cloudinary).
-- **Cascading Cleanup**: Complete conversation deletion cascades across MongoDB chat collections, Redis memory keys, and Qdrant vector points.
-
-### 🎨 Frontend UX & Workspace
-
-- **Interactive Split-Screen**: Dual-pane workspace featuring chat on the left and a live-preview code artifact panel (powered by Monaco Editor) on the right.
-- **Theme Engine**: Seamless dark and light themes with automatic system preference detection.
-- **Hands-Free Voice Input**: Speech-to-text integration using the native browser Web Speech API.
-- **Fluid & Responsive Design**: Crafted with React, Redux Toolkit, and Tailwind CSS for mobile, tablet, and desktop layouts.
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## Table of Contents
 
-| Domain                              | Technologies                                                                                                                                                             |
-| :---------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend**                        | React (Vite), Redux Toolkit, Tailwind CSS, Monaco Editor, Lucide Icons, Web Speech API                                                                                   |
-| **Backend Framework**               | Node.js, Express.js (Microservices Architecture)                                                                                                                         |
-| **AI & Agent Orchestration**        | LangGraph, LangChain, Groq, Google Gemini (Flash & Vision), OpenRouter (DeepSeek), Tavily API, Pollinations.ai                                                           |
-| **Vector Database**                 | Qdrant Cloud Vector DB                                                                                                                                                   |
-| **Databases & Caching**             | MongoDB (Mongoose), Redis (ioredis)                                                                                                                                      |
-| **Payments**                        | Razorpay Node SDK                                                                                                                                                        |
-| **Object Storage** _(Migrating)_    | **In active transition**: Migrating off decommissioned AWS S3 to Cloudflare R2 or Cloudinary (evaluation in progress)                                                    |
-| **DevOps & Containers**             | Docker (5 service Dockerfiles built with shared root context), Docker Compose                                                                                            |
-| **Deployment Platform** _(Pending)_ | **Undecided / Under evaluation**: Prior AWS deployment (ECS, ECR, ElastiCache, NAT Gateway) fully decommissioned; alternative hosting platform currently being finalized |
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Running Locally](#running-locally)
+- [Docker Setup](#docker-setup)
+- [Kubernetes Deployment](#kubernetes-deployment)
+- [Infrastructure as Code (Terraform)](#infrastructure-as-code-terraform)
+- [CI/CD Pipeline](#cicd-pipeline)
+- [DevSecOps Security Layers](#devsecops-security-layers)
+- [Cloud Deployment (AWS)](#cloud-deployment-aws)
+- [Live URLs](#live-urls)
+- [Author](#author)
 
 ---
 
-## 🏗️ Architecture Overview
+## Overview
 
-Nova AI employs an isolated microservices architecture fronted by a reverse-proxy API Gateway. Client requests undergo Redis session authentication at the gateway before being routed via secure internal headers to specialized downstream services.
+NOVA AI is a full-stack, distributed conversational intelligence platform engineered with the MERN stack and LangGraph. It intelligently classifies and routes user queries across **8 specialized AI agents** — spanning live web research, interactive coding, document synthesis, multimodal image analysis, and vector-embedded PDF search.
+
+A user signs in with Google, opens the workspace, and types a request. The system automatically identifies their intent and routes it to the right AI specialist — no manual selection needed. Every action is credit-gated, billed atomically, and secured at every layer from the cookie to the database operation.
+
+Built with microservice isolation, credit-based usage governance, and stateful session caching, NOVA AI bridges high-performance AI orchestration with a responsive, developer-centric user experience.
+
+---
+
+## Features
+
+### Authentication & Session Management
+
+- **Firebase Google Sign-In** — streamlined OAuth flow via Firebase Authentication
+- **Redis-Backed 7-Day Sessions** — high-speed stateful session verification at the API Gateway with automatic expiration
+- **Secure Microservice Propagation** — Gateway enforces authentication and injects verified user identity (`x-user-id`) and an internal service secret into downstream calls, preventing unauthorized direct access
+
+### Multi-Agent AI System (8 Specialized Agents)
+
+Orchestrated via a centralized **LangGraph** state machine with LLM-powered intent classification:
+
+#### User-Selectable Agents
+
+| Agent | Description | Models / Services |
+|---|---|---|
+| **Chat Agent** | Conversational general assistant with memory | Groq, Google Gemini + Redis memory + MongoDB persistence |
+| **Search Agent** | Real-time web intelligence with source citations | Tavily Search API |
+| **Coding Agent** | Generates HTML/CSS/JS rendered in a live Monaco Editor sandbox | Groq + OpenRouter (DeepSeek) |
+| **PDF Generation Agent** | Synthesizes styled, downloadable PDF reports | PDFKit |
+| **Presentation Agent** | Designs and exports `.pptx` slide decks | pptxgenjs |
+| **Image Generation Agent** | High-resolution image synthesis with prompt enhancement | Pollinations.ai |
+
+#### Auto-Routed Agents (triggered by file uploads)
+
+| Agent | Trigger | Description |
+|---|---|---|
+| **Image Analyzer Agent** | Image attachment uploaded | Multi-modal scene analysis, text extraction (OCR), visual comprehension |
+| **PDF RAG Agent** | PDF document uploaded | Chunks text, generates vector embeddings, performs semantic similarity search |
+
+### Credit & Billing Governance
+
+- **Razorpay Payment Integration** — checkout for purchasing credit packs with HMAC signature verification
+- **Atomic Credit Deduction** — MongoDB `findOneAndUpdate` validates and decrements balance in a single atomic operation before any expensive AI workflow runs
+- **Transaction History** — audit logs for purchases and usage tracked in MongoDB
+
+### Document Handling & Vector RAG
+
+- **Vector Embedding Pipeline** — uploaded PDFs are chunked and indexed into Qdrant for semantic retrieval-augmented generation
+- **Cascading Cleanup** — deleting a conversation cascades across MongoDB (chat history), Redis (memory cache), and Qdrant (vector points)
+
+### Frontend Workspace
+
+- **Split-Screen Workspace** — chat panel on the left, live-preview code artifact panel (Monaco Editor) on the right
+- **Theme Engine** — dark/light modes with automatic OS preference detection
+- **Voice Input** — speech-to-text via the native Web Speech API
+- **Responsive Design** — React 19, Redux Toolkit, Tailwind CSS, Framer Motion animations
+
+---
+
+## Architecture
+
+NOVA AI employs an isolated microservices architecture fronted by a reverse-proxy API Gateway. All client requests undergo Redis session authentication before being routed via secure internal headers to specialized downstream services.
 
 ```
-                                    +-----------------------+
-                                    |     React Frontend    |
-                                    +-----------+-----------+
-                                                |
-                                                v
-                                    +-----------------------+
-                                    |      API Gateway      |
-                                    |    (verifySession)    |
-                                    +----+-----+-----+------+
-                                         |     |     |
-               +-------------------------+     |     +-------------------------+
-               |                               |                               |
-               v                               v                               v
-    +--------------------+           +--------------------+          +--------------------+
-    |    Auth Service    |           |    Chat Service    |          |   Billing Service  |
-    |      (:8001)       |           |      (:8002)       |          |      (:8004)       |
-    +----------+---------+           +----------+---------+          +----------+---------+
-               |                                |                               |
-               v                                v                               v
-     [MongoDB / Firebase]              [MongoDB / Redis]               [MongoDB / Razorpay]
-                                                |
-                                                v
-                                     +--------------------+
-                                     |   Agent Service    |
-                                     |      (:8003)       |
-                                     +---------+----------+
-                                               |
-                                               v
-                                 +----------------------------+
-                                 |   LangGraph Router Node    |
-                                 +--------------+-------------+
-                                                |
-         +------------------+-------------------+--------------------+------------------+
-         |                  |                   |                    |                  |
-         v                  v                   v                    v                  v
-   [Chat Agent]       [Search Agent]      [Coding Agent]      [PDF/PPT Agents]   [Image Agent]
-   (Groq/Gemini)         (Tavily)      (Groq / DeepSeek)     (PDFKit/pptxgenjs)  (Pollinations)
-                                                |
-                                                +--------------------+
-                                                |                    |
-                                                v                    v
-                                        [Image Analyzer]       [PDF RAG Agent]
-                                         (Gemini Vision)       (Qdrant Vector)
+                              ┌─────────────────────────┐
+                              │      React Frontend      │
+                              │  (Vite + Redux + Tailwind)│
+                              └────────────┬────────────┘
+                                           │  HTTPS / HttpOnly Cookies
+                                           ▼
+                              ┌─────────────────────────┐
+                              │       API Gateway        │
+                              │        (Port 8000)       │
+                              │   ┌──────────────────┐   │
+                              │   │  verifySession() │   │  ← Redis session check
+                              │   └──────────────────┘   │
+                              └──┬──────┬────────┬───────┘
+                                 │      │        │
+                 ┌───────────────┘      │        └─────────────────┐
+                 ▼                      ▼                           ▼
+     ┌────────────────────┐  ┌─────────────────────┐  ┌────────────────────┐
+     │    Auth Service    │  │    Chat Service      │  │  Billing Service   │
+     │     (Port 8001)    │  │     (Port 8002)      │  │    (Port 8004)     │
+     │  Firebase + Mongo  │  │  Conversation Mgmt   │  │ Razorpay + Credits │
+     └────────────────────┘  └──────────┬──────────┘  └────────────────────┘
+                                         │
+                                         ▼
+                              ┌─────────────────────┐
+                              │    Agent Service     │
+                              │     (Port 8003)      │
+                              │  ┌───────────────┐   │
+                              │  │  LangGraph    │   │
+                              │  │  Router Node  │   │
+                              │  └──────┬────────┘   │
+                              └─────────┼────────────┘
+                                        │
+        ┌──────────┬───────────┬────────┼────────┬──────────┐
+        ▼          ▼           ▼        ▼        ▼          ▼
+   [Chat Agent] [Search]  [Coding] [PDF/PPT] [Image Gen] [RAG/Vision]
+   Groq/Gemini  Tavily   Groq+DS  PDFKit/   Pollinations  Qdrant +
+                                  pptxgenjs    .ai        Gemini Vision
 ```
 
 ### Request Lifecycle
 
-1. **Client Request**: Frontend issues API requests with HTTP-only credentials to the **API Gateway** (`:8000`).
-2. **Session Verification**: Gateway executes `verifySession` against **Redis**, injecting sanitized user headers and an internal shared secret.
-3. **Microservice Routing**:
-   - `/api/auth` $\rightarrow$ **Auth Service** (`:8001`): Validates Firebase ID tokens, manages user profiles and session stores.
-   - `/api/chat` $\rightarrow$ **Chat Service** (`:8002`): Manages thread persistence, conversation histories, and cascading thread deletions.
-   - `/api/agent` $\rightarrow$ **Agent Service** (`:8003`): Runs LangGraph stateful graph execution, coordinating LLM invocations, tool execution, and vector search.
-   - `/api/billing` $\rightarrow$ **Billing Service** (`:8004`): Handles Razorpay orders, payment signatures, and atomic credit balance updates.
+1. **Client** sends request with HTTP-only session cookie to the Gateway on port `8000`.
+2. **Gateway** calls `verifySession()` against Redis. Invalid sessions get a 401 immediately.
+3. **Gateway** injects `x-user-id` and `x-internal-secret` headers, then proxies to the correct service:
+   - `/api/auth` → Auth Service `:8001` — Firebase token validation, user profiles, credit balance
+   - `/api/chat` → Chat Service `:8002` — conversation persistence and thread management
+   - `/api/agent` → Agent Service `:8003` — LangGraph graph execution, LLM calls, file processing
+   - `/api/billing` → Billing Service `:8004` — Razorpay orders and atomic credit updates
+4. **Agent Service** loads chat history from MongoDB and runs the LangGraph graph.
+5. **Router Node** (LLM-powered) classifies intent and selects one of 8 agents.
+6. **Credit Check Node** validates and deducts credits atomically before running the agent.
+7. The selected **agent** executes — calls LLMs, searches the web, generates files, or queries Qdrant.
+8. Response is saved to MongoDB via the Chat Service and returned to the frontend.
 
 ---
 
-## ⚙️ Getting Started / Local Setup
+## Tech Stack
+
+| Domain | Technologies |
+|---|---|
+| **Frontend** | React 19 (Vite), Redux Toolkit, Tailwind CSS v4, Monaco Editor, Framer Motion, Lucide Icons, Web Speech API |
+| **Backend** | Node.js v20, Express.js v5 (5 independent microservices) |
+| **AI & Orchestration** | LangGraph, LangChain, Groq, Google Gemini (Flash + Vision), OpenRouter (DeepSeek), Tavily API, Pollinations.ai |
+| **Vector Database** | Qdrant Cloud |
+| **Databases & Caching** | MongoDB Atlas (Mongoose), Redis (ioredis), connect-redis |
+| **Authentication** | Firebase Admin SDK (Google OAuth), express-session |
+| **Payments** | Razorpay Node SDK |
+| **File Generation** | PDFKit, pptxgenjs, pdf-parse |
+| **Containerization** | Docker, Docker Compose (5 service Dockerfiles with shared root context) |
+| **Orchestration** | Kubernetes (K8s) with HPA, StatefulSet, Secrets, ConfigMaps, Ingress |
+| **Infrastructure as Code** | Terraform (AWS EC2, S3, ASG, CloudWatch, Elastic IP) |
+| **CI/CD** | GitHub Actions (4-stage pipeline: Lint → Build → Security → Deploy) |
+| **Security** | Trivy, GitLeaks, npm audit, httpOnly cookies, `crypto.timingSafeEqual`, atomic MongoDB ops |
+| **Cloud** | AWS ap-south-1 (Mumbai) — EC2, S3, ASG, CloudWatch |
+
+---
+
+## Project Structure
+
+```
+nova-ai/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # 4-stage CI/CD pipeline
+│
+├── backend/
+│   ├── gateway/                # API Gateway — session verification, CORS, reverse proxy
+│   │   ├── middleware/
+│   │   │   └── verifySession.js
+│   │   ├── utils/
+│   │   │   └── proxyWithHeader.js
+│   │   └── index.js
+│   │
+│   ├── services/
+│   │   ├── agent/              # LangGraph engine — all 8 AI agents
+│   │   │   ├── agents/         # Individual agent implementations
+│   │   │   ├── graph/          # LangGraph state machine (graph, router, credit check)
+│   │   │   ├── config/         # LLM clients, vector DB, multer, Tavily
+│   │   │   └── utils/          # PDF gen, PPT gen, message formatting
+│   │   │
+│   │   ├── auth/               # Firebase auth, user profiles, credit balance
+│   │   │   ├── config/         # Firebase admin, DB, credit costs
+│   │   │   ├── controllers/
+│   │   │   ├── middlewares/    # internalAuth, requireAuth
+│   │   │   └── models/
+│   │   │
+│   │   ├── billing/            # Razorpay integration, payment verification
+│   │   └── chat/               # Conversation persistence, message history
+│   │
+│   ├── shared/
+│   │   ├── redis/              # Shared Redis client module
+│   │   └── s3/                 # Storage helper (migration in progress)
+│   │
+│   └── docker-compose.yml      # Local Redis + all 5 services
+│
+├── frontend/
+│   └── src/
+│       ├── components/         # UI components (Chat, Artifacts, Monaco, Sidebar)
+│       ├── pages/              # Home page (main workspace)
+│       ├── redux/              # Redux Toolkit state slices
+│       ├── features/           # API client calls
+│       └── utils/              # Firebase client, helpers
+│
+├── k8s/                        # Kubernetes manifests
+│   ├── namespace.yaml
+│   ├── configmap.yaml
+│   ├── secrets.yaml
+│   ├── redis.yaml              # StatefulSet with PVC
+│   ├── auth.yaml / chat.yaml / agent.yaml / billing.yaml / gateway.yaml
+│   ├── hpa.yaml                # HPA for agent (1-5 pods), gateway (1-3), chat (1-3)
+│   └── ingress.yaml
+│
+├── terraform/                  # Infrastructure as Code
+│   ├── main.tf / variables.tf / outputs.tf
+│   ├── ec2.tf                  # EC2 + Security Group + Elastic IP
+│   ├── s3.tf                   # S3 static website hosting
+│   ├── asg.tf                  # Auto Scaling Group + CloudWatch alarms
+│   └── user_data.sh            # EC2 self-configuration boot script
+│
+├── nginx/
+│   └── nova-ai.conf            # Nginx reverse proxy config
+│
+├── docs/
+│   ├── KUBERNETES.md
+│   ├── CICD.md
+│   ├── DEPLOYMENT.md
+│   └── TERRAFORM.md
+│
+├── Makefile                    # Shortcuts: make up / down / build / logs
+└── README.md
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js**: `v20.x` or higher
-- **npm**: `v10.x` or higher
-- **Docker & Docker Compose**: For local Redis and container builds
-- **MongoDB**: Local MongoDB instance or MongoDB Atlas connection URI
+- **Node.js** `v20.x` or higher
+- **npm** `v10.x` or higher
+- **Docker** and **Docker Compose**
+- **MongoDB** Atlas URI (or local MongoDB instance)
+- **Redis** (local via Docker Compose or Redis Cloud)
 
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/rohanPrajapati45/NOVA-Ai.git
-cd NOVA-Ai
+git clone https://github.com/DharmPatel2302/NOVA-AI.git
+cd NOVA-AI
 ```
 
-### 2. Environment Variables Configuration
+---
 
-Create a `.env` file in each respective directory based on the variable templates below (names only):
+## Environment Variables
+
+Create a `.env` file in each service directory. The variable names are listed below — fill in your actual values.
 
 #### `backend/gateway/.env`
 
@@ -168,6 +291,7 @@ BILLING_SERVICE=http://localhost:8004
 FRONTEND_URL=http://localhost:5173
 REDIS_URL=redis://localhost:6379
 SESSION_SECRET=your_session_secret_key
+INTERNAL_SERVICE_SECRET=your_internal_service_secret
 ```
 
 #### `backend/services/auth/.env`
@@ -189,12 +313,7 @@ INTERNAL_SERVICE_SECRET=your_internal_service_secret
 ```env
 PORT=8002
 MONGODB_URI=your_mongodb_connection_string
-
-# Storage-related variables (subject to change during active storage migration)
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_access_key
-AWS_SECRET_ACCESS_KEY=your_secret_key
-AWS_BUCKET_NAME=your_bucket_name
+INTERNAL_SERVICE_SECRET=your_internal_service_secret
 ```
 
 #### `backend/services/agent/.env`
@@ -211,17 +330,10 @@ GROQ_API_KEY=your_groq_api_key
 GOOGLE_API_KEY=your_gemini_api_key
 OPENROUTER_API_KEY=your_openrouter_key
 TAVILY_API_KEY=your_tavily_api_key
-POLLINATIONS_API_KEY=your_pollinations_key
 
 # Vector Database (PDF RAG)
 QDRANT_ENDPOINT=your_qdrant_endpoint
 QDRANT_API_KEY=your_qdrant_api_key
-
-# Storage-related variables (subject to change during active storage migration)
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_access_key
-AWS_SECRET_ACCESS_KEY=your_secret_key
-AWS_BUCKET_NAME=your_bucket_name
 ```
 
 #### `backend/services/billing/.env`
@@ -248,126 +360,336 @@ VITE_FIREBASE_APP_ID=your_firebase_app_id
 VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
 ```
 
-> **Note on Storage Configuration:** The `AWS_*` variables referenced above reflect the original S3 configuration and are actively subject to change as the storage adapter migration to Cloudflare R2 or Cloudinary is finalized.
-
 ---
 
-### 3. Running the Project Locally
+## Running Locally
 
-#### Option A: Running Services Manually
+### Option A: Manual (separate terminals)
 
-1. **Spin up Redis** via Docker Compose:
+**Step 1 — Start Redis:**
 
-   ```bash
-   cd backend
-   docker-compose up -d redis
-   ```
+```bash
+cd backend
+docker compose up -d redis
+```
 
-2. **Start Backend Microservices** (run `npm install` and `npm run dev` in separate terminals):
+**Step 2 — Start each backend service** (run `npm install && npm run dev` in separate terminals):
 
-   ```bash
-   # Terminal 1: API Gateway
-   cd backend/gateway && npm install && npm run dev
+```bash
+# Terminal 1
+cd backend/gateway && npm install && npm run dev
 
-   # Terminal 2: Auth Service
-   cd backend/services/auth && npm install && npm run dev
+# Terminal 2
+cd backend/services/auth && npm install && npm run dev
 
-   # Terminal 3: Chat Service
-   cd backend/services/chat && npm install && npm run dev
+# Terminal 3
+cd backend/services/chat && npm install && npm run dev
 
-   # Terminal 4: Agent Service
-   cd backend/services/agent && npm install && npm run dev
+# Terminal 4
+cd backend/services/agent && npm install && npm run dev
 
-   # Terminal 5: Billing Service
-   cd backend/services/billing && npm install && npm run dev
-   ```
+# Terminal 5
+cd backend/services/billing && npm install && npm run dev
+```
 
-3. **Start Frontend Client**:
-   ```bash
-   # Terminal 6: Frontend App
-   cd frontend && npm install && npm run dev
-   ```
+**Step 3 — Start the frontend:**
 
-#### Option B: Building Docker Containers
+```bash
+# Terminal 6
+cd frontend && npm install && npm run dev
+```
 
-Each service includes a dedicated `Dockerfile`. Because services share common utilities (`backend/shared/`), Docker images must be built from the root `backend/` directory context:
+Open `http://localhost:5173` in your browser.
+
+### Option B: Makefile shortcuts (Docker)
 
 ```bash
 cd backend
 
-# Build Docker images using backend root context
-docker build -t nova-gateway -f gateway/Dockerfile .
-docker build -t nova-auth -f services/auth/Dockerfile .
-docker build -t nova-chat -f services/chat/Dockerfile .
-docker build -t nova-agent -f services/agent/Dockerfile .
-docker build -t nova-billing -f services/billing/Dockerfile .
+make build      # Build all Docker images
+make up         # Start all 6 containers
+make ps         # Check status
+make logs       # Tail all logs
+make down       # Stop everything
+make restart    # Rebuild and restart
 ```
 
 ---
 
-## 📈 Project Status & Roadmap
+## Docker Setup
 
-The development of Nova AI spans ~33 structured implementation phases, delivering a fully operational local microservices system.
+Each microservice has a dedicated `Dockerfile`. Because services share `backend/shared/` (Redis client), all images must be built from the `backend/` root directory context:
 
-### ✅ Completed Milestones
+```bash
+cd backend
 
-- **Microservices Core**: API Gateway with secure reverse-proxying, session validation, and internal service secret authentication.
-- **Authentication System**: Google Sign-In via Firebase Auth with Redis-backed 7-day session lifetimes.
-- **LangGraph Multi-Agent Architecture**: Intelligent router coordinating 6 user-facing agents (Chat, Tavily Web Search, Monaco Coding, PDFKit, pptxgenjs, Pollinations.ai Image Generation).
-- **Multimodal & RAG Capabilities**: Automated attachment detection routing to Gemini Vision (Image Analyzer) and Qdrant vector retrieval (PDF RAG).
-- **Billing Engine**: Razorpay checkout integration with atomic credit verification and usage accounting.
-- **Frontend Workspace**: Split-screen desktop experience with Monaco Code Editor live preview, voice-to-text input via Web Speech API, dark/light theme switching with OS detection, and cascading thread deletion.
-- **Containerization**: Standalone Dockerfiles for all 5 backend microservices with shared-root dependency resolution.
-
-### 🚧 In Progress
-
-- **Storage Layer Migration**: Replacing decommissioned AWS S3 with an alternative object storage solution (Cloudflare R2 or Cloudinary — adapter selection in progress).
-- **Cloud Redeployment**: Finalizing hosting platform selection and deployment configuration for backend microservices and frontend client following the teardown of the initial AWS environment.
-
----
-
-## 📁 Project Structure
-
-```
-nova-ai/
-├── backend/
-│   ├── gateway/                 # API Gateway & verifySession middleware
-│   ├── services/
-│   │   ├── agent/               # LangGraph multi-agent engine & tool definitions
-│   │   ├── auth/                # Firebase Auth & user profile handlers
-│   │   ├── billing/             # Razorpay integration & credit manager
-│   │   └── chat/                # Conversation persistence & history management
-│   ├── shared/
-│   │   ├── redis/               # Shared Redis client connection module
-│   │   └── s3/                  # Shared storage helper (active migration target)
-│   ├── docker-compose.yml       # Local Redis container configuration
-│   └── package.json             # Root backend dependencies for Docker builds
-├── frontend/
-│   ├── src/
-│   │   ├── components/          # UI components (Artifacts, Monaco Editor, Chat)
-│   │   ├── services/            # API client integration modules
-│   │   ├── store/               # Redux Toolkit state slices
-│   │   └── App.jsx              # Main dashboard view
-│   └── package.json
-└── README.md
+docker build -t nova-gateway    -f gateway/Dockerfile .
+docker build -t nova-auth       -f services/auth/Dockerfile .
+docker build -t nova-chat       -f services/chat/Dockerfile .
+docker build -t nova-agent      -f services/agent/Dockerfile .
+docker build -t nova-billing    -f services/billing/Dockerfile .
 ```
 
----
+Or start everything in one command:
 
-## 💡 Development Approach
+```bash
+docker compose up --build
+```
 
-Nova AI was developed using an iterative, prompt-driven engineering methodology paired with an AI coding assistant. The project progressed across **~33 sequential, well-scoped development phases** — starting with foundational gateway routing and session infrastructure, progressing through isolated microservice implementations, multi-agent state machines, and vector RAG pipelines, and culminating in full containerization and cloud migration planning. This approach highlights deliberate system design, modular code organization, and disciplined architectural iteration.
-
----
-
-## 👤 Author & Contact
-
-- **Author**: Rohan Prajapati
-- **GitHub**: [@rohanPrajapati45](https://github.com/rohanPrajapati45)
-- **LinkedIn**: [Rohan Prajapati](https://www.linkedin.com/in/rohanprajapati45/)
+The `docker-compose.yml` sets `context: .` for all services and handles the shared module resolution automatically.
 
 ---
 
-## 📄 License
+## Kubernetes Deployment
+
+NOVA AI runs on Kubernetes with self-healing deployments, encrypted secrets, and Horizontal Pod Autoscaling.
+
+**Cluster:** Docker Desktop Kubernetes (local) or K3s on EC2 (cloud)  
+**Namespace:** `nova-ai`
+
+### Apply all manifests
+
+```bash
+# Apply in order
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/secrets.yaml
+kubectl apply -f k8s/redis.yaml
+kubectl apply -f k8s/auth.yaml
+kubectl apply -f k8s/chat.yaml
+kubectl apply -f k8s/billing.yaml
+kubectl apply -f k8s/agent.yaml
+kubectl apply -f k8s/gateway.yaml
+kubectl apply -f k8s/ingress.yaml
+kubectl apply -f k8s/hpa.yaml
+
+# Or apply everything at once
+kubectl apply -f k8s/
+```
+
+### Verify the deployment
+
+```bash
+kubectl get pods -n nova-ai
+# NAME                               READY   STATUS    RESTARTS
+# agent-service-c88698894-gs68w      1/1     Running   0
+# auth-service-7b4b49f565-jk95g      1/1     Running   0
+# billing-service-7c8846c5d7-9m47k   1/1     Running   0
+# chat-service-df7cc6c77-gfjws       1/1     Running   0
+# gateway-8dd87fb7d-f69t4            1/1     Running   0
+# redis-0                            1/1     Running   0
+
+kubectl get hpa -n nova-ai
+# NAME          TARGETS       MINPODS   MAXPODS   REPLICAS
+# agent-hpa     cpu: 0%/70%   1         5         1
+# chat-hpa      cpu: 4%/70%   1         3         1
+# gateway-hpa   cpu: 2%/70%   1         3         1
+```
+
+### Self-Healing Demo
+
+```bash
+# Kill the agent pod — simulates a crash
+kubectl delete pod -l app=agent-service -n nova-ai
+
+# Watch Kubernetes automatically restart it (~10 seconds)
+kubectl get pods -n nova-ai -w
+```
+
+### Key Kubernetes Features
+
+| Feature | Implementation |
+|---|---|
+| Self-healing | Deployment controllers — crashed pods restart in ~10 seconds automatically |
+| Secret management | K8s Secrets — API keys stored base64-encoded, never visible in `kubectl describe` |
+| Autoscaling | HPA on agent (1-5 pods), gateway (1-3), chat (1-3) — scales at 70% CPU |
+| Persistent storage | Redis uses a StatefulSet with a 1Gi PVC — session data survives pod restarts |
+| Resource isolation | CPU/memory limits per service — agent gets 512Mi/500m; others 256Mi/200m |
+
+---
+
+## Infrastructure as Code (Terraform)
+
+Running `terraform apply` provisions **14 AWS resources** in Mumbai (ap-south-1) in ~3 minutes:
+
+```
+AWS ap-south-1 (Mumbai)
+├── EC2 t3.micro (nova-ai-server)         → Runs all Docker containers
+├── Elastic IP (65.2.232.188)             → Fixed public IP
+├── Security Group (nova-ai-sg)           → Firewall: ports 22, 80, 8000-8004
+├── S3 Bucket (nova-ai-frontend-19d45e08) → React static website hosting
+├── Launch Template                       → Blueprint for ASG-created EC2s
+├── Auto Scaling Group (nova-ai-asg)      → Min: 1, Max: 2 instances
+├── CloudWatch Alarm (nova-ai-cpu-high)   → CPU > 70% for 2 min → scale out
+└── CloudWatch Alarm (nova-ai-cpu-low)    → CPU < 30% for 10 min → scale in
+```
+
+### Commands
+
+```bash
+cd terraform
+
+terraform init      # Download AWS provider (one-time)
+terraform plan      # Preview what will be created — no changes made
+terraform apply     # Provision everything on AWS
+terraform output    # Print EC2 IP, SSH command, and all URLs
+terraform destroy   # Tear down all resources
+```
+
+The `user_data.sh` boot script runs automatically on EC2's first start — it installs Docker, clones the GitHub repo, and runs `docker compose up`. A fresh Ubuntu server goes from bare OS to fully running in ~5 minutes with zero manual SSH.
+
+---
+
+## CI/CD Pipeline
+
+Every `git push` to `main` triggers a **4-stage GitHub Actions pipeline**:
+
+```
+git push origin main
+        ↓
+┌──────────────────────────┐
+│  Stage 1: Code Quality   │
+│  · ESLint on frontend    │
+│  · .env commit check     │
+└──────────┬───────────────┘
+           │ PASS ✅
+┌──────────▼───────────────┐
+│  Stage 2: Build          │
+│  · Build 5 Docker images │
+│  · GitHub layer cache    │
+└──────────┬───────────────┘
+           │ PASS ✅
+┌──────────▼───────────────┐
+│  Stage 3: Security Scan  │
+│  · GitLeaks (secrets)    │
+│  · npm audit (3 services)│
+│  · Trivy (CVE scan)      │
+└──────────┬───────────────┘
+           │ PASS ✅
+┌──────────▼─────────────────────────┐
+│  Stage 4: Deploy to AWS EC2        │
+│  · Build React frontend            │
+│  · scp dist/* → EC2 Nginx root     │
+│  · Upload + reload Nginx config    │
+│  · git pull + docker compose up    │
+└────────────────────────────────────┘
+        ↓
+   Live on AWS — from push to deployed in under 5 minutes
+```
+
+Stages run sequentially — a failure in Stage 1 blocks Stage 2, 3, and 4. Bad code never reaches the server.
+
+---
+
+## DevSecOps Security Layers
+
+Security is built into every layer, not added at the end:
+
+### Layer 1 — Secret Protection (Git)
+`.gitignore` permanently blocks `.env` files, `*.pem` SSH keys, `terraform.tfvars`, and `terraform.tfstate` from being tracked. The CI/CD pipeline adds a second `.env` commit check in Stage 1.
+
+### Layer 2 — Dependency Scanning
+`npm audit --audit-level=high` runs automatically on every push across the frontend, auth service, and agent service, checking against the Node.js CVE database.
+
+### Layer 3 — Docker Image Scanning (Trivy)
+Trivy scans every built Docker image layer by layer — OS packages, npm packages, and application code — for known CVEs before any image reaches the server.
+
+### Layer 4 — Secret Leak Detection (GitLeaks)
+GitLeaks scans every file and every commit for patterns matching API keys, private keys, tokens, and passwords. A hardcoded secret blocks deployment immediately.
+
+### Layer 5 — Gateway Security
+- CORS locked to a specific origin (never `*`)
+- `Cross-Origin-Opener-Policy` header set for Google OAuth popup support
+- `verifySession` middleware runs on all protected routes — services receive `x-user-id` only after a valid session is confirmed
+- `x-internal-secret` header required on all inter-service endpoints — rejects external requests that bypass the Gateway
+
+### Layer 6 — Secure Coding Patterns
+
+**httpOnly session cookies** — JavaScript cannot read the session cookie; XSS attacks cannot steal it:
+```javascript
+cookie: { httpOnly: true, secure: true, sameSite: "lax", maxAge: SEVEN_DAYS_MS }
+```
+
+**Timing-safe payment verification** — prevents timing attacks on Razorpay signature comparison:
+```javascript
+crypto.timingSafeEqual(expectedBuffer, receivedBuffer)
+```
+
+**Atomic credit deduction** — prevents race conditions where concurrent requests could overspend credits:
+```javascript
+User.findOneAndUpdate(
+  { _id: userId, credits: { $gte: cost } },  // condition
+  { $inc: { credits: -cost } },              // deduct
+  { new: true }
+)
+```
+
+---
+
+## Cloud Deployment (AWS)
+
+The full stack is deployed to **AWS ap-south-1 (Mumbai)** — entirely provisioned via Terraform.
+
+```
+EC2 t3.micro — 65.2.232.188 (Elastic IP)
+├── Nginx (port 80)       → Serves React frontend
+├── Gateway               → Docker container (port 8000)
+├── Auth Service          → Docker container (port 8001)
+├── Chat Service          → Docker container (port 8002)
+├── Agent Service         → Docker container (port 8003)
+├── Billing Service       → Docker container (port 8004)
+└── Redis                 → Docker container (port 6379)
+
+S3 Bucket — nova-ai-frontend-19d45e08
+└── React build files (static website hosting)
+
+Auto Scaling Group — nova-ai-asg
+├── Min: 1, Max: 2 instances
+├── CloudWatch CPU-High (>70% for 2 min) → launches new EC2
+└── CloudWatch CPU-Low (<30% for 10 min) → terminates extra EC2
+
+External Cloud Services:
+├── MongoDB Atlas (ap-south-1 Mumbai)   → User data, chat history
+└── Qdrant Cloud (sa-east-1 São Paulo)  → PDF vector embeddings
+```
+
+### Two-Level Auto Scaling
+
+| Level | What Scales | Trigger | Speed |
+|---|---|---|---|
+| **K8s HPA** | Pods inside one EC2 | CPU > 70% | ~20 seconds (free) |
+| **AWS ASG** | Entire EC2 instances | EC2 CPU > 70% for 2 min | 3-5 minutes (extra cost) |
+
+HPA handles the majority of traffic spikes. ASG is the last resort for sustained extreme load.
+
+---
+
+## Live URLs
+
+| Resource | URL |
+|---|---|
+| **Primary App** | `http://65.2.232.188.nip.io` |
+| **API Gateway Health** | `http://65.2.232.188.nip.io/api/health` |
+| **Raw EC2 IP** | `http://65.2.232.188` |
+| **S3 Static Frontend** | `http://nova-ai-frontend-19d45e08.s3-website.ap-south-1.amazonaws.com` |
+
+> **Note:** The `nip.io` domain embeds the IP address (`65.2.232.188.nip.io → 65.2.232.188`) and resolves it globally for free, giving a clean URL without DNS configuration. Nginx on the EC2 proxies `/api/*` to the Gateway on port 8000, keeping the frontend and API on the same origin so session cookies work correctly.
+
+> **Active Migration Notice:** Infrastructure was originally deployed on AWS (ECS, ECR, ElastiCache, S3, NAT Gateway, load balancers). The account has been closed and the project is being redeployed on alternative platforms. The object storage layer is migrating from AWS S3 to Cloudflare R2 or Cloudinary. Features depending on persistent file storage (generated images, PDFs, presentations) may be temporarily degraded during the transition.
+
+---
+
+## Author
+
+**Dharm Patel** 
+
+- **GitHub:** [@DharmPatel2302](https://github.com/DharmPatel2302)
+- **LinkedIn:** [Dharm Patel](https://www.linkedin.com/in/dharm-patel-2aa66427b/)
+
+> Built as a production-grade assignment project demonstrating microservices, Docker, Kubernetes, Terraform, CI/CD, DevSecOps, AWS cloud deployment, and multi-agent AI orchestration.
+
+---
+
+## License
 
 This project is licensed under the [MIT License](LICENSE).
