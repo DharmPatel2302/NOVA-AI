@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="imgs/startingpage_1.png" alt="NOVA AI Banner" width="100%"/>
+
 
 # NOVA AI — Production-Grade Multi-Agent AI Platform
 
@@ -55,6 +55,7 @@ NOVA AI is a full-stack, production-grade AI workspace built with the MERN stack
 ---
 
 ### Workspace — Chat & Live Code Preview
+<img src="imgs/startingpage_1.png" alt="NOVA AI Banner" width="100%"/>
 
 <img src="imgs/chat_1.png" alt="NOVA AI Chat with Live Code Preview" width="100%"/>
 
